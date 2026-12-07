@@ -22,4 +22,8 @@ exclusive lock on a data type cannot be paired with any other lock on the same d
 
 if two locks cannot function concurrently then the earlier one will lock and the later one will have to wait till the first lock is unlocked
 
+Q3. How CATS improves upon traditional FIFO (First In, First Out) lock scheduling.
+
+CATS or Contention Aware Transaction scheduling is a lock scheduling method that is more complex but more efficient than simple FIFO method. Here transactions arent given equal weightage, based on how many future transactions are affected by the current transaction it is given a that much higher weight accordingly. If a transaction holds up the processing of 15 transactions, then it will be weighed higher than another transaction that holds up maybe 5 transactions. This method is better than traditional FIFO as when you considering a bigger picture it makes the entire system faster. Using FIFO might cause transactions to be bottlenecked. CATS strategically clears out the most depended upon transactions and prevents any kind of bottleneck. 
+
 
